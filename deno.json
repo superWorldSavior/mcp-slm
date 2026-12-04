@@ -1,0 +1,62 @@
+{
+  "name": "@casys/mcp-slm",
+  "version": "0.1.0",
+  "description": "Casys MCP server: STEP-driven Metal Additive Manufacturing (SLM/DMLS) build time, overhang support, nesting, thermal distortion, and unit cost estimator (Gmsh OpenCASCADE) with @mcpview Code Mode snippets",
+  "license": "MIT",
+  "exports": {
+    ".": "./mod.ts",
+    "./server": "./server.ts"
+  },
+  "publish": {
+    "include": [
+      "mod.ts",
+      "server.ts",
+      "src/**/*.ts",
+      "src/analyze_step.py",
+      "src/ui/dist/**/*.html",
+      "README.md",
+      "CHANGELOG.md",
+      "LICENSE"
+    ],
+    "exclude": [
+      "**/*_test.ts",
+      "src/ui/widgets"
+    ]
+  },
+  "imports": {
+    "@mcpview/compose": "jsr:@mcpview/compose@^0.12.0",
+    "@mcpview/server": "jsr:@mcpview/server@^0.30.3",
+    "@std/assert": "jsr:@std/assert@^1.0.14",
+    "@std/path": "jsr:@std/path@^1.1.2"
+  },
+  "tasks": {
+    "serve": "deno run --allow-read --allow-write --allow-run --allow-env --allow-net=127.0.0.1:3033 server.ts --port=3033",
+    "serve:stdio": "deno run --allow-read --allow-write --allow-run --allow-env server.ts --stdio",
+    "build:ui": "deno run --allow-read --allow-write --allow-run --allow-env src/ui/widgets/build.ts",
+    "build:npm": "bash scripts/build-node.sh",
+    "check": "deno check mod.ts server.ts src/*.ts tests/*.ts",
+    "lint": "deno lint mod.ts server.ts src tests",
+    "fmt": "deno fmt --check deno.json mod.ts server.ts src tests README.md CHANGELOG.md",
+    "test": "deno test --allow-read --allow-write --allow-run --allow-env tests/",
+    "check:ui:bundle": "deno run --allow-read --allow-write --allow-run --allow-env src/ui/widgets/check-bundle.ts",
+    "ci:check": "deno task fmt && deno task check && deno task lint && deno task test && deno task check:ui:bundle"
+  },
+  "fmt": {
+    "lineWidth": 100,
+    "semiColons": true,
+    "singleQuote": false,
+    "exclude": [
+      "src/ui/dist"
+    ]
+  },
+  "lint": {
+    "rules": {
+      "tags": [
+        "recommended"
+      ]
+    }
+  },
+  "compilerOptions": {
+    "strict": true
+  }
+}

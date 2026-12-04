@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SLM cost breakdown</title>
+    <style>
+    :root {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --surface-2: #f1f5f9;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #0284c7;
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --fail: #ef4444;
+  --c-powder: #f59e0b;
+  --c-laser: #0284c7;
+  --c-gas: #06b6d4;
+  --c-heat: #ef4444;
+  --c-edm: #8b5cf6;
+  --c-support: #10b981;
+  --badge-bg: #e0f2fe;
+  --badge-text: #0369a1;
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #0b1220;
+  --border: #334155;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --fail: #f87171;
+  --c-powder: #fbbf24;
+  --c-laser: #38bdf8;
+  --c-gas: #22d3ee;
+  --c-heat: #f87171;
+  --c-edm: #a78bfa;
+  --c-support: #34d399;
+  --badge-bg: rgba(56, 189, 248, 0.16);
+  --badge-text: #7dd3fc;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.slm-shell {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.slm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.slm-title {
+  font-weight: 650;
+  font-size: 14px;
+  margin: 0;
+}
+.slm-sub {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+.slm-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  white-space: nowrap;
+}
+.pill--ok {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--ok);
+}
+.pill--warn {
+  background: rgba(245, 158, 11, 0.18);
+  color: var(--warn);
+}
+.pill--fail {
+  background: rgba(239, 68, 68, 0.16);
+  color: var(--fail);
+}
+.pill--mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 8px;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.kpi-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.kpi-val {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+.kpi-hint {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.detail-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 6px;
+  font-size: 12px;
+}
+.kv {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-2);
+  padding: 5px 7px;
+  border-radius: 6px;
+}
+.kv-k {
+  font-size: 10px;
+  color: var(--muted);
+}
+.kv-v {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12px;
+}
+.stack-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.stack-seg {
+  height: 100%;
+  min-width: 2px;
+}
+.legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+table.slm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+table.slm-table th,
+table.slm-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+table.slm-table th {
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 11px;
+  white-space: nowrap;
+}
+table.slm-table tr:last-child td {
+  border-bottom: none;
+}
+table.slm-table tr.is-total td {
+  font-weight: 700;
+  background: var(--surface);
+}
+.num {
+  text-align: right !important;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+.mono {
+  font-family: var(--font-mono);
+}
+.chart-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+}
+svg.slm-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.notes-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.notice {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+.footer-meta {
+  font-size: 10px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+    </style>
+  </head>
+  <body>
+    <main id="root" aria-busy="true"></main>
+    <script type="module">
+    function s(t){return t!==null&&typeof t=="object"&&!Array.isArray(t)}function A(t){if(!s(t)||t.isError===!0)return null;let e=[];if(s(t.structuredContent)&&(e.push(t.structuredContent),s(t.structuredContent.value)&&e.push(t.structuredContent.value)),e.push(t),Array.isArray(t.content)){for(let n of t.content)if(s(n)&&n.type==="text"&&typeof n.text=="string")try{let o=JSON.parse(n.text);s(o)&&(e.push(o),s(o.value)&&e.push(o.value))}catch{}}for(let n of e)if(s(n)&&typeof n.material=="string"&&typeof n.unitCostEur=="number"&&s(n.costBreakdown)&&Array.isArray(n.batchCostCurve))return n;return null}function C(t){return t==null||!Number.isFinite(t)?"\u2014":`\u20AC${t.toFixed(2)}`}function c(t,e=2){return t==null||!Number.isFinite(t)?"\u2014":Math.abs(t)>=1e3?t.toFixed(0):Math.abs(t)>=100?t.toFixed(1):Number(t.toFixed(e)).toString()}function k(t){let e=t.split(/[\\/]/);return e[e.length-1]||t}function r(t,e,n){let o=document.createElement(t);return e&&(o.className=e),n!==void 0&&(o.textContent=n),o}function T(t,e){let n=document.getElementById("root");if(!n)return;let o=null,$=1,d={theme:globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches?"dark":"light",width:globalThis.innerWidth||520,emitComposeEvent(i,a){globalThis.parent?.postMessage({jsonrpc:"2.0",id:`slm-ev-${$++}`,method:"ui/compose/event",params:{event:i,data:a}},"*")}};function b(i){d.theme=i,document.documentElement.dataset.theme=i}function f(){let i=Math.ceil(n.scrollHeight||document.body.scrollHeight||220);globalThis.parent?.postMessage({jsonrpc:"2.0",method:"ui/notifications/size-changed",params:{height:Math.max(120,i)}},"*")}function g(){if(!o){let i=r("div","slm-shell");i.append(r("div","notice",`Waiting for SLM metal AM estimate (${t})\u2026`)),n.replaceChildren(i),n.setAttribute("aria-busy","false"),f();return}e(n,o,d),n.setAttribute("aria-busy","false"),requestAnimationFrame(f)}b(d.theme),g(),typeof ResizeObserver<"u"&&new ResizeObserver(()=>f()).observe(n),globalThis.addEventListener("message",i=>{let a=i.data;if(!(!s(a)||a.jsonrpc!=="2.0")){if(a.id==="slm-init"&&s(a.result)){let m=s(a.result.hostContext)?a.result.hostContext:void 0;(m?.theme==="dark"||m?.theme==="light")&&b(m.theme),s(m?.containerDimensions)&&typeof m.containerDimensions.width=="number"&&(d.width=m.containerDimensions.width),globalThis.parent?.postMessage({jsonrpc:"2.0",method:"ui/notifications/initialized",params:{}},"*");return}if(a.method==="ui/notifications/host-context-changed"&&s(a.params)){(a.params.theme==="dark"||a.params.theme==="light")&&b(a.params.theme),s(a.params.containerDimensions)&&typeof a.params.containerDimensions.width=="number"&&(d.width=a.params.containerDimensions.width),g();return}if(a.method==="ui/notifications/tool-result"){let m=A(a.params);if(m)o=m,g();else if(s(a.params)&&a.params.isError===!0){let v=r("div","slm-shell");v.append(r("div","notice","SLM metal AM estimator reported an error.")),n.replaceChildren(v),f()}}}}),globalThis.parent?.postMessage({jsonrpc:"2.0",id:"slm-init",method:"ui/initialize",params:{protocolVersion:"2026-01-26",appInfo:{name:`mcp-slm/${t}`,version:"0.1.0"},appCapabilities:{}}},"*")}function N(t,e){let n=r("div","slm-shell"),o=r("div","slm-header"),$=r("div");$.append(r("h3","slm-title",`SLM Cost Breakdown \u2014 ${e.material} (N=${e.batchSize})`),r("div","slm-sub",`${k(e.stepPath)} \xB7 \u20AC${e.machineRateEurHr}/hr \xB7 ${e.partsPerPlate} parts/plate`)),o.append($,r("span","pill pill--mono",C(e.unitCostEur))),n.append(o);let d=e.costBreakdown,b=[{label:"Metal powder (+5% sieve loss)",value:d.powderEur,color:"var(--c-powder)",detail:`${c(e.powderConsumedKg*1e3,1)} g @ \u20AC${e.materialSpec.powderCostEurKg}/kg`},{label:"Laser machine time",value:d.laserMachineEur,color:"var(--c-laser)",detail:`${c(e.machineTimePerPartHr,2)} hr/part (scan ${c(e.laserScanTimePerPartHr,2)} hr)`},{label:`Inert gas (${e.materialSpec.inertGas})`,value:d.inertGasEur,color:"var(--c-gas)",detail:`Chamber purge + flow @ \u20AC${e.materialSpec.inertGasCostEurM3}/m\xB3`},{label:`Stress-relief heat treat (${e.materialSpec.stressReliefTempC}\xB0C)`,value:d.stressReliefEur,color:"var(--c-heat)",detail:`\u20AC${e.materialSpec.stressReliefCostEurPerRun}/run amortized across N=${e.batchSize}`},{label:"Wire-EDM plate cut-off",value:d.wireEdmEur,color:"var(--c-edm)",detail:`Plate setup + \u20AC${e.materialSpec.wireEdmCutRateEurCm2}/cm\xB2 cut cross-section`},{label:"Manual support removal",value:d.supportRemovalEur,color:"var(--c-support)",detail:`${c(e.supportRemovalTimePerPartMin,1)} min/part @ \u20AC65/hr`}],f=Math.max(.01,d.unitCostEur),g=r("div","stack-bar");for(let p of b){let h=p.value/f*100;if(h<=0)continue;let l=r("div","stack-seg");l.style.width=`${h.toFixed(2)}%`,l.style.background=p.color,l.title=`${p.label}: ${C(p.value)} (${h.toFixed(1)}%)`,g.append(l)}n.append(g);let i=r("div","table-wrap"),a=r("table","slm-table"),m=document.createElement("thead"),v=document.createElement("tr");v.append(r("th",void 0,"Cost component"),r("th",void 0,"Driver"),r("th","num","Share"),r("th","num","EUR / part")),m.append(v),a.append(m);let E=document.createElement("tbody");for(let p of b){let h=document.createElement("tr"),l=document.createElement("td"),w=r("span","dot");w.style.background=p.color,w.style.marginRight="6px",l.append(w,document.createTextNode(p.label)),h.append(l,r("td",void 0,p.detail),r("td","num",`${(p.value/f*100).toFixed(1)}%`),r("td","num",C(p.value))),E.append(h)}let y=document.createElement("tr");y.className="is-total",y.append(r("td",void 0,"Total unit cost"),r("td",void 0,`Batch N=${e.batchSize} \xB7 ${e.platesNeeded} build plate(s)`),r("td","num","100.0%"),r("td","num",C(d.unitCostEur))),E.append(y),a.append(E),i.append(a),n.append(i);let x=r("div","detail-card");x.append(r("strong",void 0,"Measured Gmsh OpenCASCADE B-Rep & Surface Mesh"));let S=r("div","detail-grid"),u=(p,h)=>{let l=r("div","kv");l.append(r("span","kv-k",p),r("span","kv-v",h)),S.append(l)};u("Part volume",`${c(e.partVolumeCm3,2)} cm\xB3`),u("Support volume",`${c(e.supportVolumeCm3,2)} cm\xB3`),u("Surface area",`${c(e.surfaceAreaCm2,1)} cm\xB2`),u("Projected XY shadow",`${c(e.projectedFootprintCm2,1)} cm\xB2`),u("Overhang area (<45\xB0)",`${c(e.overhangAreaCm2,1)} cm\xB2`),u("Bounding box",`${c(e.geometry.bboxMm.x,1)}\xD7${c(e.geometry.bboxMm.y,1)}\xD7${c(e.geometry.bboxMm.z,1)} mm`),u("B-Rep faces / tris",`${e.geometry.faces.total} / ${e.geometry.triangleCount}`),u("Buy-to-fly (powder)",`${c(e.buyToFlyRatio,2)}:1`),x.append(S),n.append(x);let M=r("div","footer-meta");M.append(r("span",void 0,`gmsh: ${e.geometry.gmshVersion}`),r("span",void 0,`step: ${e.stepSha256.slice(0,12)}`)),n.append(M),t.replaceChildren(n)}T("cost-breakdown",N);
+
+    </script>
+  </body>
+</html>

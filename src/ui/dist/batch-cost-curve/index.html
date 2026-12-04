@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SLM batch cost curve</title>
+    <style>
+    :root {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --surface-2: #f1f5f9;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #0284c7;
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --fail: #ef4444;
+  --c-powder: #f59e0b;
+  --c-laser: #0284c7;
+  --c-gas: #06b6d4;
+  --c-heat: #ef4444;
+  --c-edm: #8b5cf6;
+  --c-support: #10b981;
+  --badge-bg: #e0f2fe;
+  --badge-text: #0369a1;
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #0b1220;
+  --border: #334155;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --fail: #f87171;
+  --c-powder: #fbbf24;
+  --c-laser: #38bdf8;
+  --c-gas: #22d3ee;
+  --c-heat: #f87171;
+  --c-edm: #a78bfa;
+  --c-support: #34d399;
+  --badge-bg: rgba(56, 189, 248, 0.16);
+  --badge-text: #7dd3fc;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.slm-shell {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.slm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.slm-title {
+  font-weight: 650;
+  font-size: 14px;
+  margin: 0;
+}
+.slm-sub {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+.slm-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  white-space: nowrap;
+}
+.pill--ok {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--ok);
+}
+.pill--warn {
+  background: rgba(245, 158, 11, 0.18);
+  color: var(--warn);
+}
+.pill--fail {
+  background: rgba(239, 68, 68, 0.16);
+  color: var(--fail);
+}
+.pill--mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 8px;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.kpi-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.kpi-val {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+.kpi-hint {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.detail-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 6px;
+  font-size: 12px;
+}
+.kv {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-2);
+  padding: 5px 7px;
+  border-radius: 6px;
+}
+.kv-k {
+  font-size: 10px;
+  color: var(--muted);
+}
+.kv-v {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12px;
+}
+.stack-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.stack-seg {
+  height: 100%;
+  min-width: 2px;
+}
+.legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+table.slm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+table.slm-table th,
+table.slm-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+table.slm-table th {
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 11px;
+  white-space: nowrap;
+}
+table.slm-table tr:last-child td {
+  border-bottom: none;
+}
+table.slm-table tr.is-total td {
+  font-weight: 700;
+  background: var(--surface);
+}
+.num {
+  text-align: right !important;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+.mono {
+  font-family: var(--font-mono);
+}
+.chart-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+}
+svg.slm-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.notes-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.notice {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+.footer-meta {
+  font-size: 10px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+    </style>
+  </head>
+  <body>
+    <main id="root" aria-busy="true"></main>
+    <script type="module">
+    function l(t){return t!==null&&typeof t=="object"&&!Array.isArray(t)}function J(t){if(!l(t)||t.isError===!0)return null;let r=[];if(l(t.structuredContent)&&(r.push(t.structuredContent),l(t.structuredContent.value)&&r.push(t.structuredContent.value)),r.push(t),Array.isArray(t.content)){for(let i of t.content)if(l(i)&&i.type==="text"&&typeof i.text=="string")try{let a=JSON.parse(i.text);l(a)&&(r.push(a),l(a.value)&&r.push(a.value))}catch{}}for(let i of r)if(l(i)&&typeof i.material=="string"&&typeof i.unitCostEur=="number"&&l(i.costBreakdown)&&Array.isArray(i.batchCostCurve))return i;return null}function $(t){return t==null||!Number.isFinite(t)?"\u2014":`\u20AC${t.toFixed(2)}`}function P(t,r=2){return t==null||!Number.isFinite(t)?"\u2014":Math.abs(t)>=1e3?t.toFixed(0):Math.abs(t)>=100?t.toFixed(1):Number(t.toFixed(r)).toString()}function O(t){let r=t.split(/[\\/]/);return r[r.length-1]||t}function o(t,r,i){let a=document.createElement(t);return r&&(a.className=r),i!==void 0&&(a.textContent=i),a}var K="http://www.w3.org/2000/svg";function p(t,r,i){let a=document.createElementNS(K,t);for(let[c,m]of Object.entries(r))a.setAttribute(c,String(m));return i!==void 0&&(a.textContent=i),a}function I(t,r){let i=document.getElementById("root");if(!i)return;let a=null,c=1,m={theme:globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches?"dark":"light",width:globalThis.innerWidth||520,emitComposeEvent(d,e){globalThis.parent?.postMessage({jsonrpc:"2.0",id:`slm-ev-${c++}`,method:"ui/compose/event",params:{event:d,data:e}},"*")}};function x(d){m.theme=d,document.documentElement.dataset.theme=d}function g(){let d=Math.ceil(i.scrollHeight||document.body.scrollHeight||220);globalThis.parent?.postMessage({jsonrpc:"2.0",method:"ui/notifications/size-changed",params:{height:Math.max(120,d)}},"*")}function b(){if(!a){let d=o("div","slm-shell");d.append(o("div","notice",`Waiting for SLM metal AM estimate (${t})\u2026`)),i.replaceChildren(d),i.setAttribute("aria-busy","false"),g();return}r(i,a,m),i.setAttribute("aria-busy","false"),requestAnimationFrame(g)}x(m.theme),b(),typeof ResizeObserver<"u"&&new ResizeObserver(()=>g()).observe(i),globalThis.addEventListener("message",d=>{let e=d.data;if(!(!l(e)||e.jsonrpc!=="2.0")){if(e.id==="slm-init"&&l(e.result)){let h=l(e.result.hostContext)?e.result.hostContext:void 0;(h?.theme==="dark"||h?.theme==="light")&&x(h.theme),l(h?.containerDimensions)&&typeof h.containerDimensions.width=="number"&&(m.width=h.containerDimensions.width),globalThis.parent?.postMessage({jsonrpc:"2.0",method:"ui/notifications/initialized",params:{}},"*");return}if(e.method==="ui/notifications/host-context-changed"&&l(e.params)){(e.params.theme==="dark"||e.params.theme==="light")&&x(e.params.theme),l(e.params.containerDimensions)&&typeof e.params.containerDimensions.width=="number"&&(m.width=e.params.containerDimensions.width),b();return}if(e.method==="ui/notifications/tool-result"){let h=J(e.params);if(h)a=h,b();else if(l(e.params)&&e.params.isError===!0){let y=o("div","slm-shell");y.append(o("div","notice","SLM metal AM estimator reported an error.")),i.replaceChildren(y),g()}}}}),globalThis.parent?.postMessage({jsonrpc:"2.0",id:"slm-init",method:"ui/initialize",params:{protocolVersion:"2026-01-26",appInfo:{name:`mcp-slm/${t}`,version:"0.1.0"},appCapabilities:{}}},"*")}var A=null;function q(t,r,i){let a=o("div","slm-shell"),c=r.batchCostCurve,m=o("div","slm-header"),x=o("div");x.append(o("h3","slm-title",`SLM Batch Cost Curve \u2014 ${r.material}`),o("div","slm-sub",`${O(r.stepPath)} \xB7 ${r.partsPerPlate} parts/plate (6 mm spacing) \xB7 N=1..50`));let g=c[0],b=c[c.length-1],d=g&&b&&g.unitCostEur>0?(g.unitCostEur-b.unitCostEur)/g.unitCostEur*100:0;if(m.append(x,o("span","pill pill--ok",`-${d.toFixed(0)}% at N=${b?.batchSize??50}`)),a.append(m),c.length===0){a.append(o("div","notice","No batch cost curve data available.")),t.replaceChildren(a);return}let e=c.find(n=>n.batchSize===A)??c.find(n=>n.batchSize===r.batchSize)??c[0];A=e.batchSize;let h=520,y=240,s={top:24,right:26,bottom:42,left:66},w=h-s.left-s.right,u=y-s.top-s.bottom,B=c.map(n=>n.unitCostEur),U=Math.max(...B),V=Math.min(...B),z=Math.max(0,V*.85),T=U*1.1,M=n=>c.length<=1?s.left+w/2:s.left+n/(c.length-1)*w,j=n=>s.top+u-(n-z)/(T-z||1)*u,H=o("div","chart-wrap"),C=p("svg",{class:"slm-svg",viewBox:`0 0 ${h} ${y}`,role:"img","aria-label":`SLM batch unit cost curve for ${r.material}`});for(let n=0;n<=4;n++){let v=n/4,f=s.top+u-v*u,k=z+v*(T-z);C.append(p("line",{x1:s.left,y1:f,x2:s.left+w,y2:f,stroke:"var(--border)","stroke-dasharray":"3 3"}),p("text",{x:s.left-8,y:f+3,fill:"var(--muted)","font-size":10,"text-anchor":"end","font-family":"var(--font-mono)"},`\u20AC${Math.round(k)}`))}C.append(p("rect",{x:s.left,y:s.top,width:w,height:u,fill:"none",stroke:"var(--border)"}),p("text",{x:s.left+w/2,y:y-6,fill:"var(--text)","font-size":11,"font-weight":600,"text-anchor":"middle"},"Batch size N (multi-part build-plate nesting)"),p("text",{x:15,y:s.top+u/2,fill:"var(--text)","font-size":11,"font-weight":600,"text-anchor":"middle",transform:`rotate(-90 15 ${s.top+u/2})`},"Unit cost (EUR)"));let W=c.map((n,v)=>`${M(v).toFixed(1)},${j(n.unitCostEur).toFixed(1)}`),G=[`${M(0).toFixed(1)},${(s.top+u).toFixed(1)}`,...W,`${M(c.length-1).toFixed(1)},${(s.top+u).toFixed(1)}`].join(" ");C.append(p("polygon",{points:G,fill:"var(--accent)","fill-opacity":.12}),p("polyline",{points:W.join(" "),fill:"none",stroke:"var(--accent)","stroke-width":2.4})),c.forEach((n,v)=>{let f=M(v),k=j(n.unitCostEur),S=n.batchSize===e.batchSize;C.append(p("text",{x:f,y:s.top+u+16,fill:S?"var(--accent)":"var(--muted)","font-size":10,"font-weight":S?700:500,"text-anchor":"middle","font-family":"var(--font-mono)"},`N=${n.batchSize}`));let F=p("g",{style:"cursor:pointer"});F.append(p("circle",{cx:f,cy:k,r:S?7.5:5.5,fill:S?"var(--ok)":"var(--accent)",stroke:"var(--bg)","stroke-width":2}),p("text",{x:f,y:k-11,fill:"var(--text)","font-size":10,"font-weight":S?700:500,"text-anchor":"middle","font-family":"var(--font-mono)"},`\u20AC${Math.round(n.unitCostEur)}`),p("title",{},`N=${n.batchSize}: ${$(n.unitCostEur)}/part \xB7 ${n.platesNeeded} plate(s) \xB7 ${P(n.machineTimePerPartHr,2)} hr/part`)),F.addEventListener("click",()=>{A=n.batchSize,i.emitComposeEvent("batch.selected",{stepPath:r.stepPath,material:r.material,batchSize:n.batchSize,unitCostEur:n.unitCostEur,platesNeeded:n.platesNeeded,partsPerPlate:n.partsPerPlate}),q(t,r,i)}),C.append(F)}),H.append(C),a.append(H);let N=o("div","detail-card"),L=o("div","slm-header");L.append(o("strong",void 0,`Batch N = ${e.batchSize} \u2014 Nesting & Amortization`),o("span","pill pill--ok",`${$(e.unitCostEur)} / part`)),N.append(L);let D=o("div","detail-grid"),E=(n,v)=>{let f=o("div","kv");f.append(o("span","kv-k",n),o("span","kv-v",v)),D.append(f)};E("Plates needed",`${e.platesNeeded} (${e.avgPartsPerPlate} avg/plate)`),E("Machine time / part",`${P(e.machineTimePerPartHr,2)} hr`),E("Full plate run",`${P(e.plateBuildTimeHr,1)} hr`),E("Powder / part",$(e.costBreakdown.powderEur)),E("Laser + recoater / part",$(e.costBreakdown.laserMachineEur)),E("Stress relief / part",$(e.costBreakdown.stressReliefEur)),N.append(D),a.append(N),t.replaceChildren(a)}I("batch-cost-curve",q);
+
+    </script>
+  </body>
+</html>

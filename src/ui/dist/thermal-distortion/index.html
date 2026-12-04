@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SLM thermal distortion</title>
+    <style>
+    :root {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --surface-2: #f1f5f9;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #0284c7;
+  --ok: #10b981;
+  --warn: #f59e0b;
+  --fail: #ef4444;
+  --c-powder: #f59e0b;
+  --c-laser: #0284c7;
+  --c-gas: #06b6d4;
+  --c-heat: #ef4444;
+  --c-edm: #8b5cf6;
+  --c-support: #10b981;
+  --badge-bg: #e0f2fe;
+  --badge-text: #0369a1;
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+:root[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #0b1220;
+  --border: #334155;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --fail: #f87171;
+  --c-powder: #fbbf24;
+  --c-laser: #38bdf8;
+  --c-gas: #22d3ee;
+  --c-heat: #f87171;
+  --c-edm: #a78bfa;
+  --c-support: #34d399;
+  --badge-bg: rgba(56, 189, 248, 0.16);
+  --badge-text: #7dd3fc;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.slm-shell {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.slm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.slm-title {
+  font-weight: 650;
+  font-size: 14px;
+  margin: 0;
+}
+.slm-sub {
+  font-size: 11px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+.slm-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  white-space: nowrap;
+}
+.pill--ok {
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--ok);
+}
+.pill--warn {
+  background: rgba(245, 158, 11, 0.18);
+  color: var(--warn);
+}
+.pill--fail {
+  background: rgba(239, 68, 68, 0.16);
+  color: var(--fail);
+}
+.pill--mono {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 8px;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.kpi-label {
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.kpi-val {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+}
+.kpi-hint {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.detail-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 6px;
+  font-size: 12px;
+}
+.kv {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-2);
+  padding: 5px 7px;
+  border-radius: 6px;
+}
+.kv-k {
+  font-size: 10px;
+  color: var(--muted);
+}
+.kv-v {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12px;
+}
+.stack-bar {
+  display: flex;
+  height: 12px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.stack-seg {
+  height: 100%;
+  min-width: 2px;
+}
+.legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  display: inline-block;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+table.slm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+table.slm-table th,
+table.slm-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+table.slm-table th {
+  background: var(--surface);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 11px;
+  white-space: nowrap;
+}
+table.slm-table tr:last-child td {
+  border-bottom: none;
+}
+table.slm-table tr.is-total td {
+  font-weight: 700;
+  background: var(--surface);
+}
+.num {
+  text-align: right !important;
+  font-family: var(--font-mono);
+  white-space: nowrap;
+}
+.mono {
+  font-family: var(--font-mono);
+}
+.chart-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+}
+svg.slm-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.notes-list {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 11px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.notice {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+.footer-meta {
+  font-size: 10px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+    </style>
+  </head>
+  <body>
+    <main id="root" aria-busy="true"></main>
+    <script type="module">
+    function d(n){return n!==null&&typeof n=="object"&&!Array.isArray(n)}function W(n){if(!d(n)||n.isError===!0)return null;let r=[];if(d(n.structuredContent)&&(r.push(n.structuredContent),d(n.structuredContent.value)&&r.push(n.structuredContent.value)),r.push(n),Array.isArray(n.content)){for(let i of n.content)if(d(i)&&i.type==="text"&&typeof i.text=="string")try{let t=JSON.parse(i.text);d(t)&&(r.push(t),d(t.value)&&r.push(t.value))}catch{}}for(let i of r)if(d(i)&&typeof i.material=="string"&&typeof i.unitCostEur=="number"&&d(i.costBreakdown)&&Array.isArray(i.batchCostCurve))return i;return null}function C(n,r=2){return n==null||!Number.isFinite(n)?"\u2014":Math.abs(n)>=1e3?n.toFixed(0):Math.abs(n)>=100?n.toFixed(1):Number(n.toFixed(r)).toString()}function z(n){let r=n.split(/[\\/]/);return r[r.length-1]||n}function e(n,r,i){let t=document.createElement(n);return r&&(t.className=r),i!==void 0&&(t.textContent=i),t}var j="http://www.w3.org/2000/svg";function c(n,r,i){let t=document.createElementNS(j,n);for(let[x,p]of Object.entries(r))t.setAttribute(x,String(p));return i!==void 0&&(t.textContent=i),t}function N(n,r){let i=document.getElementById("root");if(!i)return;let t=null,x=1,p={theme:globalThis.matchMedia?.("(prefers-color-scheme: dark)").matches?"dark":"light",width:globalThis.innerWidth||520,emitComposeEvent(l,o){globalThis.parent?.postMessage({jsonrpc:"2.0",id:`slm-ev-${x++}`,method:"ui/compose/event",params:{event:l,data:o}},"*")}};function v(l){p.theme=l,document.documentElement.dataset.theme=l}function g(){let l=Math.ceil(i.scrollHeight||document.body.scrollHeight||220);globalThis.parent?.postMessage({jsonrpc:"2.0",method:"ui/notifications/size-changed",params:{height:Math.max(120,l)}},"*")}function b(){if(!t){let l=e("div","slm-shell");l.append(e("div","notice",`Waiting for SLM metal AM estimate (${n})\u2026`)),i.replaceChildren(l),i.setAttribute("aria-busy","false"),g();return}r(i,t,p),i.setAttribute("aria-busy","false"),requestAnimationFrame(g)}v(p.theme),b(),typeof ResizeObserver<"u"&&new ResizeObserver(()=>g()).observe(i),globalThis.addEventListener("message",l=>{let o=l.data;if(!(!d(o)||o.jsonrpc!=="2.0")){if(o.id==="slm-init"&&d(o.result)){let a=d(o.result.hostContext)?o.result.hostContext:void 0;(a?.theme==="dark"||a?.theme==="light")&&v(a.theme),d(a?.containerDimensions)&&typeof a.containerDimensions.width=="number"&&(p.width=a.containerDimensions.width),globalThis.parent?.postMessage({jsonrpc:"2.0",method:"ui/notifications/initialized",params:{}},"*");return}if(o.method==="ui/notifications/host-context-changed"&&d(o.params)){(o.params.theme==="dark"||o.params.theme==="light")&&v(o.params.theme),d(o.params.containerDimensions)&&typeof o.params.containerDimensions.width=="number"&&(p.width=o.params.containerDimensions.width),b();return}if(o.method==="ui/notifications/tool-result"){let a=W(o.params);if(a)t=a,b();else if(d(o.params)&&o.params.isError===!0){let h=e("div","slm-shell");h.append(e("div","notice","SLM metal AM estimator reported an error.")),i.replaceChildren(h),g()}}}}),globalThis.parent?.postMessage({jsonrpc:"2.0",id:"slm-init",method:"ui/initialize",params:{protocolVersion:"2026-01-26",appInfo:{name:`mcp-slm/${n}`,version:"0.1.0"},appCapabilities:{}}},"*")}function F(n,r){let i=e("div","slm-shell"),t=r.thermalDistortion,x=e("div","slm-header"),p=e("div");p.append(e("h3","slm-title",`Thermal Distortion & Qualification \u2014 ${r.material}`),e("div","slm-sub",`${z(r.stepPath)} \xB7 ${r.buildDirection} \xB7 H=${t.buildHeightMm} mm \xB7 aspect ${t.aspectRatio}:1`));let v=t.level==="high"?"pill pill--fail":t.level==="moderate"?"pill pill--warn":"pill pill--ok";x.append(p,e("span",v,`DISTORTION: ${t.level.toUpperCase()}`)),i.append(x);let g=e("div","chart-wrap"),b=500,o=c("svg",{class:"slm-svg",viewBox:`0 0 ${b} 64`,role:"img","aria-label":`Thermal distortion risk score ${Math.round(t.score*100)} percent`}),a=12,h=20,u=b-24,y=14;o.append(c("rect",{x:a,y:h,width:u*.45,height:y,rx:4,fill:"var(--ok)","fill-opacity":.25}),c("rect",{x:a+u*.45,y:h,width:u*.23,height:y,fill:"var(--warn)","fill-opacity":.28}),c("rect",{x:a+u*.68,y:h,width:u*.32,height:y,rx:4,fill:"var(--fail)","fill-opacity":.25}),c("rect",{x:a,y:h,width:u,height:y,rx:4,fill:"none",stroke:"var(--border)"}));let M=a+Math.max(0,Math.min(1,t.score))*u,E=t.level==="high"?"var(--fail)":t.level==="moderate"?"var(--warn)":"var(--ok)";o.append(c("line",{x1:M,y1:h-5,x2:M,y2:h+y+5,stroke:E,"stroke-width":3,"stroke-linecap":"round"}),c("text",{x:Math.max(a+24,Math.min(b-44,M)),y:12,fill:E,"font-size":11,"font-weight":700,"text-anchor":"middle","font-family":"var(--font-mono)"},`${Math.round(t.score*100)}%`),c("text",{x:a,y:52,fill:"var(--muted)","font-size":10},"Low (<45%)"),c("text",{x:a+u*.56,y:52,fill:"var(--muted)","font-size":10,"text-anchor":"middle"},"Moderate (45\u201368%)"),c("text",{x:a+u,y:52,fill:"var(--muted)","font-size":10,"text-anchor":"end"},"High (>68%)")),g.append(o),i.append(g);let T=e("div","kpi-grid"),w=(s,m,f)=>{let k=e("div","kpi-card");k.append(e("div","kpi-label",s),e("div","kpi-val",m),e("div","kpi-hint",f)),T.append(k)};w("Alloy index",C(t.alloyDistortionIndex,2),`${r.material} susceptibility`),w("Overhang ratio",`${C(t.overhangRatio*100,1)}%`,`${C(r.overhangAreaCm2,1)} cm\xB2 <45\xB0`),w("Max service temp",`${t.maxContinuousServiceTempC} \xB0C`,`Stress relief: ${t.stressReliefTempC} \xB0C`),w("Aspect ratio",`${C(t.aspectRatio,2)}:1`,`Build height ${t.buildHeightMm} mm`),i.append(T);let A=e("div","table-wrap"),$=e("table","slm-table"),S=document.createElement("thead"),D=document.createElement("tr");D.append(e("th",void 0,"Gate"),e("th",void 0,"Status"),e("th",void 0,"Measured"),e("th",void 0,"Limit"),e("th",void 0,"Detail")),S.append(D),$.append(S);let H=document.createElement("tbody");for(let s of r.checks){let m=document.createElement("tr"),f=document.createElement("td"),k=s.status==="pass"?"pill pill--ok":s.status==="warn"?"pill pill--warn":"pill pill--fail";f.append(e("span",k,s.status.toUpperCase())),m.append(e("td",void 0,s.label),f,e("td","mono",s.measured),e("td","mono",s.limit),e("td",void 0,s.detail)),H.append(m)}if($.append(H),A.append($),i.append(A),t.mitigations.length>0){let s=e("div","detail-card");s.append(e("strong",void 0,"Recommended process mitigations"));let m=e("ul","notes-list");for(let f of t.mitigations)m.append(e("li",void 0,f));s.append(m),i.append(s)}if(r.notChecked.length>0){let s=e("div","detail-card");s.append(e("strong",void 0,"Not checked (explicit scope boundary)"));let m=e("ul","notes-list");for(let f of r.notChecked)m.append(e("li",void 0,f));s.append(m),i.append(s)}n.replaceChildren(i)}N("thermal-distortion",F);
+
+    </script>
+  </body>
+</html>
