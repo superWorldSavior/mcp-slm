@@ -1,7 +1,7 @@
 /**
- * Standalone native STEP-driven Metal Additive Manufacturing (SLM/DMLS) MCP
- * worker (`@casys/mcp-slm`) with direct MCP tools and Level-2
- * `@mcpview/compose` Code Mode snippets.
+ * STEP-driven Metal Additive Manufacturing (SLM/DMLS) MCP server
+ * (`@casys/mcp-slm`) with direct MCP tools and `@mcpview/compose` Code Mode
+ * snippets.
  *
  * @module
  */

@@ -1,7 +1,7 @@
 {
   "name": "@casys/mcp-slm",
   "version": "0.1.0",
-  "description": "Casys MCP server: STEP-driven Metal Additive Manufacturing (SLM/DMLS) build time, overhang support, nesting, thermal distortion, and unit cost estimator (Gmsh OpenCASCADE) with @mcpview Code Mode snippets",
+  "description": "MCP server for SLM/DMLS metal 3D printing: build time, supports, nesting, distortion and unit cost from STEP with Gmsh, with interactive viewers.",
   "license": "MIT",
   "exports": {
     ".": "./mod.ts",
@@ -33,10 +33,11 @@
     "serve": "deno run --allow-read --allow-write --allow-run --allow-env --allow-net=127.0.0.1:3033 server.ts --port=3033",
     "serve:stdio": "deno run --allow-read --allow-write --allow-run --allow-env server.ts --stdio",
     "build:ui": "deno run --allow-read --allow-write --allow-run --allow-env src/ui/widgets/build.ts",
+    "capture:docs": "deno run --allow-env --allow-net=127.0.0.1 --allow-read --allow-run --allow-write scripts/capture-viewer-doc.ts",
     "build:npm": "bash scripts/build-node.sh",
-    "check": "deno check mod.ts server.ts src/*.ts tests/*.ts",
-    "lint": "deno lint mod.ts server.ts src tests",
-    "fmt": "deno fmt --check deno.json mod.ts server.ts src tests README.md CHANGELOG.md",
+    "check": "deno check mod.ts server.ts src/*.ts scripts/capture-viewer-doc.ts tests/*.ts",
+    "lint": "deno lint mod.ts server.ts src scripts tests",
+    "fmt": "deno fmt --check deno.json mod.ts server.ts src tests scripts/capture-viewer-doc.ts README.md CHANGELOG.md",
     "test": "deno test --allow-read --allow-write --allow-run --allow-env tests/",
     "check:ui:bundle": "deno run --allow-read --allow-write --allow-run --allow-env src/ui/widgets/check-bundle.ts",
     "ci:check": "deno task fmt && deno task check && deno task lint && deno task test && deno task check:ui:bundle"

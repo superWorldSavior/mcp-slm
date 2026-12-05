@@ -56,7 +56,7 @@ export async function startMcpSlmCli(
   if (args.help) {
     console.log(
       [
-        `Casys @casys/mcp-slm v${MCP_SLM_VERSION}`,
+        `@casys/mcp-slm v${MCP_SLM_VERSION}`,
         "Usage:",
         "  deno run ... server.ts --stdio",
         "  deno run ... server.ts [--port=3033] [--hostname=127.0.0.1] [--python-bin=python3]",

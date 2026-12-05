@@ -1,0 +1,284 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"stepPath\":\"/inputs/lug-bracket.step\",\"stepSha256\":\"b954d9599adcc14601a96f278ff6769ecf9bc611fa4cce504c507e5d472dfeeb\",\"material\":\"Ti-6Al-4V\",\"materialSpec\":{\"id\":\"Ti-6Al-4V\",\"family\":\"Titanium alloy (Grade 23 ELI)\",\"densityGCm3\":4.43,\"powderCostEurKg\":260,\"volumetricBuildRateCm3Hr\":18,\"standardLayerThicknessUm\":30,\"stressReliefTempC\":650,\"thermalDistortionIndex\":0.85,\"maxContinuousServiceTempC\":400,\"inertGas\":\"Argon\",\"inertGasCostEurM3\":8.5,\"stressReliefCostEurPerRun\":320,\"wireEdmCutRateEurCm2\":0.85,\"supportRemovalMinPerCm2\":0.65,\"notes\":\"High strength-to-weight aerospace titanium; requires high-purity Argon and vacuum stress relief before wire-EDM cut-off.\"},\"buildDirection\":\"+Z\",\"layerThicknessUm\":30,\"batchSize\":10,\"bedMm\":{\"x\":250,\"y\":250,\"z\":325},\"machineRateEurHr\":95,\"fitsBuildEnvelope\":true,\"rotatedOnPlate\":false,\"partsPerPlate\":12,\"platesNeeded\":1,\"plateUtilizationRatio\":0.546,\"partVolumeCm3\":49.093,\"supportVolumeCm3\":7.9424,\"baseSupportVolumeCm3\":2.5261,\"overhangSupportVolumeCm3\":5.4163,\"surfaceAreaCm2\":171.8724,\"projectedFootprintCm2\":34.1226,\"bboxFootprintCm2\":35,\"bottomContactAreaCm2\":33.6812,\"overhangAreaCm2\":8.1347,\"severeOverhangAreaCm2\":7.7653,\"overhangRatio\":0.0474,\"partMassKg\":0.217482,\"supportMassKg\":0.035185,\"powderLossKg\":0.012633,\"powderConsumedKg\":0.2653,\"buyToFlyRatio\":1.2199,\"layerCount\":1634,\"effectiveVolumetricRateCm3Hr\":18,\"laserScanTimePerPartHr\":3.043,\"recoatTimePerPlateHr\":4.539,\"setupPurgePerPlateHr\":1.5,\"singlePlateBuildTimeHr\":36.465,\"machineTimePerPartHr\":3.646,\"supportRemovalTimePerPartMin\":18.34,\"costBreakdown\":{\"powderEur\":68.98,\"laserMachineEur\":346.41,\"inertGasEur\":14.65,\"stressReliefEur\":32,\"wireEdmEur\":33.13,\"supportRemovalEur\":19.87,\"unitCostEur\":515.04},\"unitCostEur\":515.04,\"batchCostCurve\":[{\"batchSize\":1,\"partsPerPlate\":12,\"platesNeeded\":1,\"avgPartsPerPlate\":1,\"plateBuildTimeHr\":9.081,\"machineTimePerPartHr\":9.081,\"costBreakdown\":{\"powderEur\":68.98,\"laserMachineEur\":862.74,\"inertGasEur\":41.75,\"stressReliefEur\":320,\"wireEdmEur\":73.63,\"supportRemovalEur\":19.87,\"unitCostEur\":1386.97},\"unitCostEur\":1386.97},{\"batchSize\":5,\"partsPerPlate\":12,\"platesNeeded\":1,\"avgPartsPerPlate\":5,\"plateBuildTimeHr\":21.252,\"machineTimePerPartHr\":4.25,\"costBreakdown\":{\"powderEur\":68.98,\"laserMachineEur\":403.78,\"inertGasEur\":17.66,\"stressReliefEur\":64,\"wireEdmEur\":37.63,\"supportRemovalEur\":19.87,\"unitCostEur\":611.92},\"unitCostEur\":611.92},{\"batchSize\":10,\"partsPerPlate\":12,\"platesNeeded\":1,\"avgPartsPerPlate\":10,\"plateBuildTimeHr\":36.465,\"machineTimePerPartHr\":3.646,\"costBreakdown\":{\"powderEur\":68.98,\"laserMachineEur\":346.41,\"inertGasEur\":14.65,\"stressReliefEur\":32,\"wireEdmEur\":33.13,\"supportRemovalEur\":19.87,\"unitCostEur\":515.04},\"unitCostEur\":515.04},{\"batchSize\":25,\"partsPerPlate\":12,\"platesNeeded\":3,\"avgPartsPerPlate\":8.33,\"plateBuildTimeHr\":42.55,\"machineTimePerPartHr\":3.767,\"costBreakdown\":{\"powderEur\":68.98,\"laserMachineEur\":357.89,\"inertGasEur\":15.25,\"stressReliefEur\":25.6,\"wireEdmEur\":34.03,\"supportRemovalEur\":19.87,\"unitCostEur\":521.62},\"unitCostEur\":521.62},{\"batchSize\":50,\"partsPerPlate\":12,\"platesNeeded\":5,\"avgPartsPerPlate\":10,\"plateBuildTimeHr\":42.55,\"machineTimePerPartHr\":3.646,\"costBreakdown\":{\"powderEur\":68.98,\"laserMachineEur\":346.41,\"inertGasEur\":14.65,\"stressReliefEur\":19.2,\"wireEdmEur\":33.13,\"supportRemovalEur\":19.87,\"unitCostEur\":502.24},\"unitCostEur\":502.24}],\"thermalDistortion\":{\"score\":0.454,\"level\":\"moderate\",\"alloyDistortionIndex\":0.85,\"buildHeightMm\":46,\"aspectRatio\":0.92,\"overhangRatio\":0.0474,\"stressReliefTempC\":650,\"maxContinuousServiceTempC\":400,\"mitigations\":[\"Stress-relieve on the build plate at 650 C prior to wire-EDM cut-off.\"]},\"slmQualified\":true,\"checks\":[{\"id\":\"build-envelope\",\"label\":\"SLM build envelope\",\"status\":\"pass\",\"measured\":\"70 x 50 x 49 mm\",\"limit\":\"250 x 250 x 325 mm\",\"detail\":\"Fits build volume (12 parts/plate with 6 mm spacing).\"},{\"id\":\"overhang-support\",\"label\":\"Overhang area (< 45 deg)\",\"status\":\"pass\",\"measured\":\"4.7% (8.13 cm2)\",\"limit\":\"<= 20% nominal\",\"detail\":\"Low overhang burden (4.7% of surface area).\"},{\"id\":\"thermal-distortion\",\"label\":\"Thermal distortion index\",\"status\":\"warn\",\"measured\":\"45% (moderate)\",\"limit\":\"< 45% low risk\",\"detail\":\"Ti-6Al-4V alloy index 0.85 at 46 mm build height; stress relief required at 650 C.\"},{\"id\":\"build-aspect-ratio\",\"label\":\"Height / base aspect ratio\",\"status\":\"pass\",\"measured\":\"0.92:1\",\"limit\":\"<= 6:1\",\"detail\":\"Stable build-plate footprint relative to Z height.\"},{\"id\":\"alloy-service-temp\",\"label\":\"Alloy continuous service limit\",\"status\":\"pass\",\"measured\":\"400 C (Ti-6Al-4V)\",\"limit\":\"Informational\",\"detail\":\"Stress-relief cycle at 650 C in Argon / vacuum.\"}],\"qualificationNotes\":[\"Qualified for Ti-6Al-4V SLM/DMLS on 250 x 250 x 325 mm bed (12 parts/plate, 1634 layers at 30 um).\"],\"notChecked\":[\"Minimum feature/wall thickness (< 0.4 mm laser spot limit) and trapped-powder internal channels are not verified by surface-mesh overhang analysis.\",\"Thermomechanical residual-stress FEA (inherent-strain / scan-strategy distortion simulation) is not executed; thermal distortion risk is an analytical pre-sizing index.\",\"As-built surface roughness (Ra ~ 6-12 um), CNC post-machining of precision mating datums, HIP (Hot Isostatic Pressing), and NDT/CT inspection costs are excluded.\",\"Metallurgical microstructure, relative density/porosity, and fatigue allowables (AMS/MMPDS) require witness-coupon qualification.\"],\"geometry\":{\"stepPath\":\"/inputs/lug-bracket.step\",\"stepSha256\":\"b954d9599adcc14601a96f278ff6769ecf9bc611fa4cce504c507e5d472dfeeb\",\"gmshVersion\":\"4.12.1\",\"buildDirection\":\"+Z\",\"overhangAngleDeg\":45,\"solidCount\":1,\"partVolumeMm3\":49092.98411928387,\"meshSignedVolumeMm3\":49116.8221754052,\"surfaceAreaMm2\":17187.23702952805,\"meshSurfaceAreaMm2\":17172.84967563962,\"triangleCount\":6386,\"bboxMm\":{\"x\":70.0000002,\"y\":50.0000002,\"z\":46.0000002},\"plateFootprintMm\":{\"x\":70.0000002,\"y\":50.0000002},\"buildHeightMm\":46.0000002,\"bboxFootprintMm2\":3500.0000240000004,\"projectedFootprintMm2\":3412.2552447552443,\"bottomContactAreaMm2\":3368.12,\"overhangAreaMm2\":813.4721406775776,\"severeOverhangAreaMm2\":776.5283050379342,\"totalDownfacingAreaMm2\":4181.592140677578,\"overhangProjectedAreaMm2\":801.9007576517835,\"meanOverhangHeightMm\":33.91706778660693,\"rawSupportShadowVolumeMm3\":27081.686524442437,\"overhangRatio\":0.04736966525896518,\"faces\":{\"total\":31,\"byType\":{\"Plane\":18,\"Cylinder\":13}}},\"provenance\":\"upstream-mcp\",\"engine\":\"gmsh-occ-slm/1.0\"}"
+    }
+  ],
+  "structuredContent": {
+    "stepPath": "/inputs/lug-bracket.step",
+    "stepSha256": "b954d9599adcc14601a96f278ff6769ecf9bc611fa4cce504c507e5d472dfeeb",
+    "material": "Ti-6Al-4V",
+    "materialSpec": {
+      "id": "Ti-6Al-4V",
+      "family": "Titanium alloy (Grade 23 ELI)",
+      "densityGCm3": 4.43,
+      "powderCostEurKg": 260,
+      "volumetricBuildRateCm3Hr": 18,
+      "standardLayerThicknessUm": 30,
+      "stressReliefTempC": 650,
+      "thermalDistortionIndex": 0.85,
+      "maxContinuousServiceTempC": 400,
+      "inertGas": "Argon",
+      "inertGasCostEurM3": 8.5,
+      "stressReliefCostEurPerRun": 320,
+      "wireEdmCutRateEurCm2": 0.85,
+      "supportRemovalMinPerCm2": 0.65,
+      "notes": "High strength-to-weight aerospace titanium; requires high-purity Argon and vacuum stress relief before wire-EDM cut-off."
+    },
+    "buildDirection": "+Z",
+    "layerThicknessUm": 30,
+    "batchSize": 10,
+    "bedMm": {
+      "x": 250,
+      "y": 250,
+      "z": 325
+    },
+    "machineRateEurHr": 95,
+    "fitsBuildEnvelope": true,
+    "rotatedOnPlate": false,
+    "partsPerPlate": 12,
+    "platesNeeded": 1,
+    "plateUtilizationRatio": 0.546,
+    "partVolumeCm3": 49.093,
+    "supportVolumeCm3": 7.9424,
+    "baseSupportVolumeCm3": 2.5261,
+    "overhangSupportVolumeCm3": 5.4163,
+    "surfaceAreaCm2": 171.8724,
+    "projectedFootprintCm2": 34.1226,
+    "bboxFootprintCm2": 35,
+    "bottomContactAreaCm2": 33.6812,
+    "overhangAreaCm2": 8.1347,
+    "severeOverhangAreaCm2": 7.7653,
+    "overhangRatio": 0.0474,
+    "partMassKg": 0.217482,
+    "supportMassKg": 0.035185,
+    "powderLossKg": 0.012633,
+    "powderConsumedKg": 0.2653,
+    "buyToFlyRatio": 1.2199,
+    "layerCount": 1634,
+    "effectiveVolumetricRateCm3Hr": 18,
+    "laserScanTimePerPartHr": 3.043,
+    "recoatTimePerPlateHr": 4.539,
+    "setupPurgePerPlateHr": 1.5,
+    "singlePlateBuildTimeHr": 36.465,
+    "machineTimePerPartHr": 3.646,
+    "supportRemovalTimePerPartMin": 18.34,
+    "costBreakdown": {
+      "powderEur": 68.98,
+      "laserMachineEur": 346.41,
+      "inertGasEur": 14.65,
+      "stressReliefEur": 32,
+      "wireEdmEur": 33.13,
+      "supportRemovalEur": 19.87,
+      "unitCostEur": 515.04
+    },
+    "unitCostEur": 515.04,
+    "batchCostCurve": [
+      {
+        "batchSize": 1,
+        "partsPerPlate": 12,
+        "platesNeeded": 1,
+        "avgPartsPerPlate": 1,
+        "plateBuildTimeHr": 9.081,
+        "machineTimePerPartHr": 9.081,
+        "costBreakdown": {
+          "powderEur": 68.98,
+          "laserMachineEur": 862.74,
+          "inertGasEur": 41.75,
+          "stressReliefEur": 320,
+          "wireEdmEur": 73.63,
+          "supportRemovalEur": 19.87,
+          "unitCostEur": 1386.97
+        },
+        "unitCostEur": 1386.97
+      },
+      {
+        "batchSize": 5,
+        "partsPerPlate": 12,
+        "platesNeeded": 1,
+        "avgPartsPerPlate": 5,
+        "plateBuildTimeHr": 21.252,
+        "machineTimePerPartHr": 4.25,
+        "costBreakdown": {
+          "powderEur": 68.98,
+          "laserMachineEur": 403.78,
+          "inertGasEur": 17.66,
+          "stressReliefEur": 64,
+          "wireEdmEur": 37.63,
+          "supportRemovalEur": 19.87,
+          "unitCostEur": 611.92
+        },
+        "unitCostEur": 611.92
+      },
+      {
+        "batchSize": 10,
+        "partsPerPlate": 12,
+        "platesNeeded": 1,
+        "avgPartsPerPlate": 10,
+        "plateBuildTimeHr": 36.465,
+        "machineTimePerPartHr": 3.646,
+        "costBreakdown": {
+          "powderEur": 68.98,
+          "laserMachineEur": 346.41,
+          "inertGasEur": 14.65,
+          "stressReliefEur": 32,
+          "wireEdmEur": 33.13,
+          "supportRemovalEur": 19.87,
+          "unitCostEur": 515.04
+        },
+        "unitCostEur": 515.04
+      },
+      {
+        "batchSize": 25,
+        "partsPerPlate": 12,
+        "platesNeeded": 3,
+        "avgPartsPerPlate": 8.33,
+        "plateBuildTimeHr": 42.55,
+        "machineTimePerPartHr": 3.767,
+        "costBreakdown": {
+          "powderEur": 68.98,
+          "laserMachineEur": 357.89,
+          "inertGasEur": 15.25,
+          "stressReliefEur": 25.6,
+          "wireEdmEur": 34.03,
+          "supportRemovalEur": 19.87,
+          "unitCostEur": 521.62
+        },
+        "unitCostEur": 521.62
+      },
+      {
+        "batchSize": 50,
+        "partsPerPlate": 12,
+        "platesNeeded": 5,
+        "avgPartsPerPlate": 10,
+        "plateBuildTimeHr": 42.55,
+        "machineTimePerPartHr": 3.646,
+        "costBreakdown": {
+          "powderEur": 68.98,
+          "laserMachineEur": 346.41,
+          "inertGasEur": 14.65,
+          "stressReliefEur": 19.2,
+          "wireEdmEur": 33.13,
+          "supportRemovalEur": 19.87,
+          "unitCostEur": 502.24
+        },
+        "unitCostEur": 502.24
+      }
+    ],
+    "thermalDistortion": {
+      "score": 0.454,
+      "level": "moderate",
+      "alloyDistortionIndex": 0.85,
+      "buildHeightMm": 46,
+      "aspectRatio": 0.92,
+      "overhangRatio": 0.0474,
+      "stressReliefTempC": 650,
+      "maxContinuousServiceTempC": 400,
+      "mitigations": [
+        "Stress-relieve on the build plate at 650 C prior to wire-EDM cut-off."
+      ]
+    },
+    "slmQualified": true,
+    "checks": [
+      {
+        "id": "build-envelope",
+        "label": "SLM build envelope",
+        "status": "pass",
+        "measured": "70 x 50 x 49 mm",
+        "limit": "250 x 250 x 325 mm",
+        "detail": "Fits build volume (12 parts/plate with 6 mm spacing)."
+      },
+      {
+        "id": "overhang-support",
+        "label": "Overhang area (< 45 deg)",
+        "status": "pass",
+        "measured": "4.7% (8.13 cm2)",
+        "limit": "<= 20% nominal",
+        "detail": "Low overhang burden (4.7% of surface area)."
+      },
+      {
+        "id": "thermal-distortion",
+        "label": "Thermal distortion index",
+        "status": "warn",
+        "measured": "45% (moderate)",
+        "limit": "< 45% low risk",
+        "detail": "Ti-6Al-4V alloy index 0.85 at 46 mm build height; stress relief required at 650 C."
+      },
+      {
+        "id": "build-aspect-ratio",
+        "label": "Height / base aspect ratio",
+        "status": "pass",
+        "measured": "0.92:1",
+        "limit": "<= 6:1",
+        "detail": "Stable build-plate footprint relative to Z height."
+      },
+      {
+        "id": "alloy-service-temp",
+        "label": "Alloy continuous service limit",
+        "status": "pass",
+        "measured": "400 C (Ti-6Al-4V)",
+        "limit": "Informational",
+        "detail": "Stress-relief cycle at 650 C in Argon / vacuum."
+      }
+    ],
+    "qualificationNotes": [
+      "Qualified for Ti-6Al-4V SLM/DMLS on 250 x 250 x 325 mm bed (12 parts/plate, 1634 layers at 30 um)."
+    ],
+    "notChecked": [
+      "Minimum feature/wall thickness (< 0.4 mm laser spot limit) and trapped-powder internal channels are not verified by surface-mesh overhang analysis.",
+      "Thermomechanical residual-stress FEA (inherent-strain / scan-strategy distortion simulation) is not executed; thermal distortion risk is an analytical pre-sizing index.",
+      "As-built surface roughness (Ra ~ 6-12 um), CNC post-machining of precision mating datums, HIP (Hot Isostatic Pressing), and NDT/CT inspection costs are excluded.",
+      "Metallurgical microstructure, relative density/porosity, and fatigue allowables (AMS/MMPDS) require witness-coupon qualification."
+    ],
+    "geometry": {
+      "stepPath": "/inputs/lug-bracket.step",
+      "stepSha256": "b954d9599adcc14601a96f278ff6769ecf9bc611fa4cce504c507e5d472dfeeb",
+      "gmshVersion": "4.12.1",
+      "buildDirection": "+Z",
+      "overhangAngleDeg": 45,
+      "solidCount": 1,
+      "partVolumeMm3": 49092.98411928387,
+      "meshSignedVolumeMm3": 49116.8221754052,
+      "surfaceAreaMm2": 17187.23702952805,
+      "meshSurfaceAreaMm2": 17172.84967563962,
+      "triangleCount": 6386,
+      "bboxMm": {
+        "x": 70.0000002,
+        "y": 50.0000002,
+        "z": 46.0000002
+      },
+      "plateFootprintMm": {
+        "x": 70.0000002,
+        "y": 50.0000002
+      },
+      "buildHeightMm": 46.0000002,
+      "bboxFootprintMm2": 3500.0000240000004,
+      "projectedFootprintMm2": 3412.2552447552443,
+      "bottomContactAreaMm2": 3368.12,
+      "overhangAreaMm2": 813.4721406775776,
+      "severeOverhangAreaMm2": 776.5283050379342,
+      "totalDownfacingAreaMm2": 4181.592140677578,
+      "overhangProjectedAreaMm2": 801.9007576517835,
+      "meanOverhangHeightMm": 33.91706778660693,
+      "rawSupportShadowVolumeMm3": 27081.686524442437,
+      "overhangRatio": 0.04736966525896518,
+      "faces": {
+        "total": 31,
+        "byType": {
+          "Plane": 18,
+          "Cylinder": 13
+        }
+      }
+    },
+    "provenance": "upstream-mcp",
+    "engine": "gmsh-occ-slm/1.0"
+  },
+  "resultType": "complete",
+  "_meta": {
+    "io.modelcontextprotocol/serverInfo": {
+      "name": "mcp-slm",
+      "version": "0.1.0"
+    }
+  }
+}

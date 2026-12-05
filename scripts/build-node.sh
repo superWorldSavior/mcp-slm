@@ -19,7 +19,7 @@ read_json() { node -e "const d=JSON.parse(require('fs').readFileSync('deno.json'
 PKG_NAME="$(read_json 'd.name')"
 VERSION="$(read_json 'd.version')"
 BIN_NAME="${PKG_NAME#@casys/}"
-DESCRIPTION="$(read_json "d.description ?? 'Casys MCP server: $BIN_NAME (MCP tools + @mcpview Code Mode snippets)'")"
+DESCRIPTION="$(read_json "d.description ?? 'MCP server: $BIN_NAME'")"
 dep_range() { read_json "(d.imports['$1'] ?? '').split('@').pop()"; }
 SERVER_RANGE="$(dep_range '@mcpview/server')"
 COMPOSE_RANGE="$(dep_range '@mcpview/compose')"
@@ -76,7 +76,7 @@ cat > "$DIST_DIR/bin/package.json" <<JSON
   "engines": { "node": ">=20.0.0" },
   "license": "MIT",
   "repository": { "type": "git", "url": "git+https://github.com/superWorldSavior/${BIN_NAME}.git" },
-  "keywords": ["mcp", "model-context-protocol", "casys", "mcpview", "slm", "dmls", "metal-am", "additive-manufacturing"]
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "mcp-apps", "engineering-toolchain", "mcpview", "manufacturing", "3d-printing", "additive-manufacturing", "slm", "gmsh", "deno", "typescript", "python"]
 }
 JSON
 echo "[build-node] ready: $DIST_DIR/bin ($(du -sh "$DIST_DIR/bin/${BIN_NAME}.mjs" | cut -f1))"
