@@ -1,12 +1,12 @@
 /**
- * Standalone Level-2 `@mcpview` MCP server (`@casys/mcp-slm`) executing
+ * `@mcpview` MCP server (`@casys/mcp-slm`) executing
  * STEP-driven Metal Additive Manufacturing (SLM/DMLS) build time, overhang
  * support, multi-part build-plate nesting, thermal distortion, and unit cost
  * estimation via Gmsh OpenCASCADE B-Rep & surface-triangulation analysis.
  *
  * Exposes:
  * - Direct MCP tools: `slm_estimate_metal_am`, `slm_list_materials`
- * - Level-2 `@mcpview/compose` snippets: `estimate_metal_am`, `list_materials`
+ * - `@mcpview/compose` Code Mode snippets: `estimate_metal_am`, `list_materials`
  * - Native MCP App widgets:
  *   `ui://mcp-slm/{slm-verdict,cost-breakdown,thermal-distortion,batch-cost-curve}`
  *
@@ -237,7 +237,7 @@ function runnerOptionsFrom(
   };
 }
 
-/** Create the standalone Level-2 `@mcpview` `mcp-slm` MCP server. */
+/** Create the `@mcpview` `mcp-slm` MCP server. */
 export function createMcpSlmServer(
   options: McpSlmServerOptions = {},
 ): McpSlmServerRuntime {
@@ -249,8 +249,8 @@ export function createMcpSlmServer(
     backpressureStrategy: "queue",
     validateSchema: true,
     instructions: [
-      "Standalone native STEP-driven Metal Additive Manufacturing (SLM / DMLS) Build Time, Overhang Support, Nesting & Cost Estimator MCP server (`@casys/mcp-slm`).",
-      "Use `slm_estimate_metal_am` / `slm_list_materials` (or Level-2 snippets `estimate_metal_am` / `list_materials` via `list_snippets` / `run_snippet`).",
+      "STEP-driven Metal Additive Manufacturing (SLM / DMLS) build time, overhang support, nesting and cost estimator MCP server (`@casys/mcp-slm`).",
+      "Use `slm_estimate_metal_am` / `slm_list_materials` (or Code Mode snippets `estimate_metal_am` / `list_materials` via `list_snippets` / `run_snippet`).",
     ].join(" "),
   });
 
